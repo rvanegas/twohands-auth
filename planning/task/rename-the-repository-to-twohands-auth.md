@@ -9,12 +9,6 @@ user handle were renamed in this repository that day (`CLAUDE.md` names what
 deliberately keeps the old name). What is left is outside it, each its own
 verb, asked for separately:
 
-- **Deploy.** `bin/hooks/deploy-remote` moves the box once: it stops the
-  container of `~/dianoia-auth`, takes its `.env` and deploy log into
-  `~/twohands-auth`, and removes the old directory. Then drop that
-  COMPATIBILITY block.
-- **GitHub:** rename `rvanegas/dianoia-auth` to `rvanegas/twohands-auth` (the
-  old URL redirects) and set the remote.
 - **The Mac:** `~/src/dianoia-auth` → `~/src/twohands-auth`, with its
   `~/.claude/projects` directory and `~/.config/dianoia-auth/` →
   `~/.config/twohands-auth/` (`ts env-pull` looks there by the directory's

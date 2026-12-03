@@ -4,17 +4,6 @@
 # before the 2026-12-03 rename).
 set -euo pipefail
 ssh -o BatchMode=yes "$HOST" 'set -euo pipefail
-  # COMPATIBILITY, once: the first deploy after the rename to twohands-auth stops
-  # the container of ~/dianoia-auth and takes its .env and deploy log. Remove
-  # once ~/dianoia-auth is gone from the box.
-  if [ -d ~/dianoia-auth ] && [ ! -f ~/twohands-auth/.env ]; then
-    echo "→ moving from ~/dianoia-auth"
-    (cd ~/dianoia-auth && docker compose down 2>&1 | tail -1)
-    mv ~/dianoia-auth/.env ~/twohands-auth/.env
-    [ -f ~/.local/state/dianoia-auth-deploys.log ] && [ ! -f ~/.local/state/twohands-auth-deploys.log ] \
-      && mv ~/.local/state/dianoia-auth-deploys.log ~/.local/state/twohands-auth-deploys.log
-    rm -rf ~/dianoia-auth
-  fi
   cd ~/twohands-auth
   [ -f .env ] || { echo "✗ no ~/twohands-auth/.env on the box (PROJECTS.md names what it holds)" >&2; exit 1; }
   [ -d /srv/dianoia-auth ] || { echo "✗ no /srv/dianoia-auth on the box" >&2; exit 1; }
