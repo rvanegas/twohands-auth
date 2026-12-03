@@ -1,5 +1,5 @@
 services:
-  dianoia-auth:
+  twohands-auth:
     build: .
     restart: unless-stopped
     env_file:

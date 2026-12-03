@@ -5,8 +5,8 @@ import time
 
 import httpx
 
-from dianoia_auth import accounts, departures, passkeys, sessions, tokens
-from dianoia_auth.store import connect
+from twohands_auth import accounts, departures, passkeys, sessions, tokens
+from twohands_auth.store import connect
 from test_sso import ROXANA, _authorize, _by_code, _clients, _code_in, _tokens
 
 

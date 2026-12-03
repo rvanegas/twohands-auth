@@ -25,8 +25,8 @@ import secrets
 import time
 from dataclasses import dataclass
 
-from dianoia_auth import accounts
-from dianoia_auth.store import connect, sha
+from twohands_auth import accounts
+from twohands_auth.store import connect, sha
 
 SESSION_TTL = 30 * 24 * 60 * 60
 RENEW_AFTER = 24 * 60 * 60

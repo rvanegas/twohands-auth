@@ -4,7 +4,7 @@ import httpx
 import jwt
 import pytest
 
-from dianoia_auth import accounts, tokens
+from twohands_auth import accounts, tokens
 from conftest import CALLBACK, SENT, add_client, authorize, basic, code_of, past_offer, pkce, register, sign_in
 
 
@@ -172,7 +172,7 @@ def test_app_review_signs_in_with_its_fixed_code(live, monkeypatch):
     monkeypatch.setenv("AUTH_REVIEW_ADDRESS", "Review@Example.com")
     monkeypatch.setenv("AUTH_REVIEW_CODE", "424242")
     mailed = []
-    monkeypatch.setattr("dianoia_auth.mail.send_code", lambda to, code, name: mailed.append(to))
+    monkeypatch.setattr("twohands_auth.mail.send_code", lambda to, code, name: mailed.append(to))
     client = register(url).json()
     _, challenge = pkce()
     request_id = authorize(url, client["client_id"], challenge)
@@ -187,13 +187,13 @@ def test_app_review_signs_in_with_its_fixed_code(live, monkeypatch):
         "request": request_id, "code": "424242", "action": "verify"}).text
     # A code that is not six digits is no code.
     monkeypatch.setenv("AUTH_REVIEW_CODE", "42")
-    from dianoia_auth.provider import review_code
+    from twohands_auth.provider import review_code
     assert review_code("review@example.com") is None
 
 
 def test_the_operator_widens_a_clients_scopes_and_keeps_its_secret(data):
     from conftest import script
-    from dianoia_auth.provider import provider
+    from twohands_auth.provider import provider
     floor = add_client("thefloor", "--name", "The Floor", "--redirect", "https://floor.example/callback",
                        "--scope", "noesis:read noesis:import", "--credentials", "noesis:keep", "--keeps-names")
     script("client_scopes").main(["thefloor", "--scope", "identity noesis:read noesis:import",

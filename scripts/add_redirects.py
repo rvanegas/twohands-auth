@@ -9,7 +9,7 @@ the public clients' redirects. Run again, it adds nothing new. COMPATIBILITY:
 after the overlap, `--remove` takes the old domain's redirects away (bar
 those a client still needs, named with --keep).
 
-    docker compose run --rm -T dianoia-auth python scripts/add_redirects.py rvanegas.co twohands.co --dry-run
+    docker compose run --rm -T twohands-auth python scripts/add_redirects.py rvanegas.co twohands.co --dry-run
 
 Secrets, scopes, grants and consents are untouched.
 """
@@ -19,8 +19,8 @@ from __future__ import annotations
 import argparse
 from urllib.parse import urlparse, urlunparse
 
-from dianoia_auth.provider import provider
-from dianoia_auth.store import connect
+from twohands_auth.provider import provider
+from twohands_auth.store import connect
 
 
 def _under(host: str | None, domain: str) -> bool:

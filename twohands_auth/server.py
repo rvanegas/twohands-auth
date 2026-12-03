@@ -1,9 +1,9 @@
-"""dianoia-auth's HTTP app, at auth.twohands.co: the OAuth routes, the sign-in page, /me, display names and the register of names.
+"""twohands-auth's HTTP app, at auth.twohands.co: the OAuth routes, the sign-in page, /me, display names and the register of names.
 
 During the overlap it answers at auth.rvanegas.co too, as that issuer
 (tokens.py: the issuer is the host asked).
 
-- `GET /healthz`: open, the deployed commit (dianoia_auth/deployed.json, stamped by
+- `GET /healthz`: open, the deployed commit (twohands_auth/deployed.json, stamped by
   `ts deploy`).
 - The OAuth server, by the MCP SDK (`create_auth_routes`): metadata at
   /.well-known/oauth-authorization-server, /authorize, /token, /register,
@@ -64,9 +64,9 @@ from mcp.server.auth.settings import ClientRegistrationOptions, RevocationOption
 from pydantic import AnyHttpUrl, BaseModel
 from starlette.requests import Request as StarletteRequest
 
-from dianoia_auth import accounts, departures, handoff, names, passkeys, sessions, tokens
-from dianoia_auth.provider import APPLICATION_SCOPES, PROMPT, REGISTERED_SCOPE, VOUCHED, provider, what_it_asks
-from dianoia_auth.store import sha
+from twohands_auth import accounts, departures, handoff, names, passkeys, sessions, tokens
+from twohands_auth.provider import APPLICATION_SCOPES, PROMPT, REGISTERED_SCOPE, VOUCHED, provider, what_it_asks
+from twohands_auth.store import sha
 
 TURNSTILE_VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 
@@ -81,7 +81,7 @@ async def lifespan(_app):
         retrying.cancel()
 
 
-app = FastAPI(title="dianoia-auth", docs_url=None, redoc_url=None, lifespan=lifespan)
+app = FastAPI(title="twohands-auth", docs_url=None, redoc_url=None, lifespan=lifespan)
 
 
 class _AnsweringAsHostAsked:
@@ -958,7 +958,7 @@ def main(argv: list[str] | None = None) -> int:
     import argparse
 
     import uvicorn
-    parser = argparse.ArgumentParser(prog="dianoia-auth", description="the sign-in for Two Hands' projects")
+    parser = argparse.ArgumentParser(prog="twohands-auth", description="the sign-in for Two Hands' projects")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8002)
     args = parser.parse_args(argv)

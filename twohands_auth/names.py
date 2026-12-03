@@ -23,8 +23,8 @@ from __future__ import annotations
 
 import time
 
-from dianoia_auth import accounts
-from dianoia_auth.store import transaction
+from twohands_auth import accounts
+from twohands_auth.store import transaction
 
 FIXED = "Your username and address are your account's, and cannot be changed once it exists."
 
@@ -116,4 +116,6 @@ def rename_account(old: str, new: str) -> str:
             raise Invalid(f"{old} is not an account")
         db.execute("UPDATE accounts SET user = ? WHERE user = ?", (new, old))
         db.execute("UPDATE refresh SET user = ? WHERE user = ?", (new, old))
+        db.execute("UPDATE display_names SET user = ? WHERE user = ?", (new, old))
+        db.execute("UPDATE unlimited SET user = ? WHERE user = ?", (new, old))
     return new

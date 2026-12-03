@@ -49,8 +49,8 @@ from webauthn.helpers.structs import (
     UserVerificationRequirement,
 )
 
-from dianoia_auth import accounts, tokens
-from dianoia_auth.store import connect
+from twohands_auth import accounts, tokens
+from twohands_auth.store import connect
 
 RP_NAME = "Two Hands"
 CHALLENGE_TTL = 5 * 60
@@ -81,7 +81,7 @@ def _spend(kind: str, key: str) -> bytes | None:
 
 
 def _user_handle(user: str) -> bytes:
-    return hashlib.sha256(f"dianoia-auth:{user}".encode()).digest()
+    return hashlib.sha256(f"twohands-auth:{user}".encode()).digest()
 
 
 def of(user: str) -> list[dict]:

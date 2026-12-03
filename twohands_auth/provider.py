@@ -54,8 +54,8 @@ from mcp.server.auth.provider import (
 )
 from mcp.shared.auth import OAuthClientInformationFull, OAuthToken
 
-from dianoia_auth import accounts, sessions, tokens
-from dianoia_auth.store import connect, sha
+from twohands_auth import accounts, sessions, tokens
+from twohands_auth.store import connect, sha
 
 REFRESH_TTL = 90 * 24 * 60 * 60
 CODE_TTL = 5 * 60
@@ -229,7 +229,7 @@ class AuthProvider:
 
     def send_code(self, request_id: str, email: str, ip: str) -> str | None:
         """Mails a code for this sign-in; why not, if it was not sent."""
-        from dianoia_auth import mail
+        from twohands_auth import mail
         sign_in = self.pending(request_id)
         if sign_in is None:
             return "This sign-in has expired; start again from the app."

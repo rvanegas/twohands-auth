@@ -8,7 +8,7 @@ import re
 from conftest import add_client, authorize, basic, code_of, pkce, sign_in
 from test_sign_in import _exchange
 from test_sso import _by_code
-from dianoia_auth import accounts, names, tokens
+from twohands_auth import accounts, names, tokens
 
 
 def _roxana(url, email="ann@example.com"):
@@ -83,7 +83,7 @@ def test_the_account_page_sets_it(live):
 
 
 def test_deleting_an_account_deletes_its_name(data):
-    from dianoia_auth.store import connect
+    from twohands_auth.store import connect
     import time
     with connect() as db:
         db.execute("INSERT INTO accounts (user, email, created_at) VALUES (?, ?, ?)", ("ann1", "ann@example.com", time.time()))
@@ -94,7 +94,7 @@ def test_deleting_an_account_deletes_its_name(data):
 
 def test_the_floor_s_names_are_carried_once_keeping_any_here(data, capsys):
     from conftest import script
-    from dianoia_auth.store import connect
+    from twohands_auth.store import connect
     import time
     with connect() as db:
         for user, email in (("ann1", "ann@example.com"), ("bob1", "bob@example.com")):

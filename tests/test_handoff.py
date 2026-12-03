@@ -6,7 +6,7 @@ import time
 import httpx
 
 from conftest import add_client, basic
-from dianoia_auth import accounts, handoff, sessions, tokens
+from twohands_auth import accounts, handoff, sessions, tokens
 
 WEB = "https://noesis.example/web/"
 
@@ -73,7 +73,7 @@ def test_a_code_lasts_a_minute(live, monkeypatch):
     pair, person, _ = _setup()
     link = _code(url, pair, person)
     later = time.time() + handoff.CODE_TTL + 1
-    monkeypatch.setattr("dianoia_auth.handoff.time.time", lambda: later)
+    monkeypatch.setattr("twohands_auth.handoff.time.time", lambda: later)
     with httpx.Client(base_url=url) as browser:
         assert browser.get(link).status_code == 400 and not browser.cookies.get("session")
 

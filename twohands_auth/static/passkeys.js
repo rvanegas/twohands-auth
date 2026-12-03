@@ -1,4 +1,4 @@
-// Passkeys at dianoia-auth (passkeys.py): signing in with one on /login, adding
+// Passkeys at twohands-auth (passkeys.py): signing in with one on /login, adding
 // one when offered after a code sign-in, and on /account. The page says which
 // it is, and what this needs, on <body data-passkeys data-request data-csrf
 // data-next>. Without WebAuthn in the browser, nothing here is shown, and an

@@ -5,7 +5,7 @@ import httpx
 import pytest
 
 from conftest import script
-from dianoia_auth import accounts, names, tokens
+from twohands_auth import accounts, names, tokens
 
 
 def _bearer(sub, client_id, scopes):

@@ -34,9 +34,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from dianoia_auth import tokens
-from dianoia_auth.store import connect
+from twohands_auth import tokens
+from twohands_auth.store import connect
 
+# The name before the 2026-12-03 rename, kept: noesis and The Floor check it.
 AUTH = "dianoia-auth"
 # The Floor keeps its old name until its own move (the move's step 6), when this follows.
 PROJECTS = {"noesis": "https://noesis.twohands.co", "thefloor": "https://thefloor.rvanegas.co"}

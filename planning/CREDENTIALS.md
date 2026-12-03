@@ -1,11 +1,11 @@
 # Credentials
 
-Every credential dianoia-auth holds: where it lives, what it can do, and what
+Every credential twohands-auth holds: where it lives, what it can do, and what
 losing it costs (technosophia's `SERVICES.md`). Values are never written here.
 Read this before changing one, rotating one, or adding one.
 
-- **SES SMTP** — `AUTH_SMTP_USER` and `AUTH_SMTP_PASSWORD` in `~/dianoia-auth/.env`
-  on `commons` (local copy `~/.config/dianoia-auth/server.env`, `ts env-pull`).
+- **SES SMTP** — `AUTH_SMTP_USER` and `AUTH_SMTP_PASSWORD` in `~/twohands-auth/.env`
+  on `commons` (local copy `~/.config/twohands-auth/server.env`, `ts env-pull`).
   IAM user `dianoia-auth-ses`, key `…ZJRN` (2026-11-08), the password derived
   from it without being printed. It may send only through the `rvanegas.co`
   identity and configuration set `dianoia-auth`
@@ -18,7 +18,7 @@ Read this before changing one, rotating one, or adding one.
   600), made by the service on first start, never copied off the box. It signs
   every access token, which noesis, dianoia and The Floor's server accept for
   fifteen minutes, so **a leak lets somebody be anyone, everywhere, until it is
-  rotated**. Rotating (`dianoia_auth/tokens.py`): rename it
+  rotated**. Rotating (`twohands_auth/tokens.py`): rename it
   `signing-key.old.pem`, restart, delete the old one a quarter hour later;
   tokens already out keep working meanwhile, and nobody signs in again. Losing
   it costs only that: the next start makes another.
@@ -36,7 +36,7 @@ Read this before changing one, rotating one, or adding one.
   as that person, until it lapses (thirty days from last use) or the person
   signs out of it on `/account`; disabling the account ends it at once.
 - **App Review's code** — `AUTH_REVIEW_ADDRESS` and `AUTH_REVIEW_CODE` in
-  `~/dianoia-auth/.env` (since 2026-11-09), copied from The Floor's
+  `~/twohands-auth/.env` (since 2026-11-09), copied from The Floor's
   `REVIEW_IDENTIFIER`/`REVIEW_CODE` in `~/.config/thefloor/demo-account.txt`.
   **Public by design**: the code is published in the App Store review notes,
   so anyone who reads them can sign in as that account, which holds demo data

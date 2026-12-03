@@ -20,7 +20,7 @@ import sqlite3
 import time
 from dataclasses import dataclass
 
-from dianoia_auth.store import connect, transaction
+from twohands_auth.store import connect, transaction
 
 # Sign-in mail: (key prefix, window in seconds, most sends in it).
 SEND_LIMITS = (("email", 60 * 60, 5), ("ip", 60 * 60, 10), ("all", 24 * 60 * 60, 300))
@@ -161,7 +161,7 @@ def delete(user: str) -> None:
     here for them, at once, and each project owed word of it (departures.py).
     The name stays held, so it is never given to somebody else; the address is
     free, and signing in with it again makes a new account under a new name."""
-    from dianoia_auth import departures
+    from twohands_auth import departures
     now = time.time()
     with transaction() as db:
         found = db.execute("SELECT email FROM accounts WHERE user = ?", (user,)).fetchone()

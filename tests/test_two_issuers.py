@@ -8,8 +8,8 @@ import httpx
 import jwt
 
 from conftest import ALSO, ALSO_HOST, CALLBACK, SENT, add_client, code_of, pkce, register, script
-from dianoia_auth import mail, passkeys, tokens
-from dianoia_auth.provider import provider
+from twohands_auth import mail, passkeys, tokens
+from twohands_auth.provider import provider
 
 OLD = {"Host": ALSO_HOST}
 

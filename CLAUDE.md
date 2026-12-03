@@ -1,12 +1,12 @@
 @~/src/technosophia/WORKING.md
 
-# Working on dianoia-auth
+# Working on twohands-auth
 
 **This file is capped at technosophia's 20,000 bytes**, which `ts instructions check` measures in the tests.
 
 ## What this is
 
-**dianoia-auth** is the one sign-in for the projects coordinated in `~/src/rvanegas-site`: The Floor, noesis, dianoia and Roxana. *Dianoia* names the whole suite as well as its reasoning service, and this is the suite's sign-in, so its repository, package (`dianoia_auth`) and command carry the name while its host is `auth.twohands.co` (`auth.rvanegas.co` too during the move's overlap, as that issuer: `tokens.py`); the other projects call it *auth*. It is an OAuth authorization server, moved out of noesis on 2026-11-08 (rvanegas-site `planning/task/one-sign-in-for-every-project-at-auth-rvanegas-co.md`, which is the plan and its order: the move, then SSO, then passkeys). People sign in by an emailed code; **there are no passwords**, by decision.
+**twohands-auth** is the one sign-in for the projects coordinated in `~/src/rvanegas-site`: The Floor, noesis, dianoia and Roxana, the suite called *Two Hands*. Its repository, package (`twohands_auth`) and command carry that name, and its host is `auth.twohands.co` (`auth.rvanegas.co` too during the move's overlap, as that issuer: `tokens.py`); the other projects call it *auth*. It was **dianoia-auth** until 2026-12-03, when *dianoia* had stopped naming the suite; the old name stays where something outside reads it: the departure tokens' `sub` (`departures.py`), the SES configuration set and IAM user, and `/srv/dianoia-auth`. It is an OAuth authorization server, moved out of noesis on 2026-11-08 (rvanegas-site `planning/task/one-sign-in-for-every-project-at-auth-rvanegas-co.md`, which is the plan and its order: the move, then SSO, then passkeys). People sign in by an emailed code; **there are no passwords**, by decision.
 
 Shared conventions, hosting, and the APIs between this project and its siblings are coordinated in `~/src/rvanegas-site` (`CLAUDE.md` there). Read `PROJECTS.md` § *Shared rules* and § *Calls between projects* before changing config, deploy, hostnames, credentials, or any call to or from another project, and record such a change there.
 
@@ -20,7 +20,7 @@ technosophia's (`~/src/technosophia`), through `WORKING.md` above. **Every proje
 
 ```bash
 python -m pytest tests/                 # the suite; ts deploy runs it first
-dianoia-auth --port 8002                # serve, after pip install -e .
+twohands-auth --port 8002                # serve, after pip install -e .
 ```
 
 ## Architecture
@@ -43,4 +43,4 @@ What stays with each application: noesis keeps allowances, spend and speaker nam
 
 ## Server
 
-On the `commons` box: `Dockerfile` / `docker-compose.yml`, `python:3.13-slim`, on `127.0.0.1:8002`, as uid 1000, with `/srv/dianoia-auth` mounted at `/data`. `ts deploy` (`bin/ts.env`, `bin/hooks/`) runs the tests, syncs to `~/dianoia-auth`, rebuilds, and checks `/healthz` on the box and at `auth.twohands.co`. The box's `~/dianoia-auth/.env` holds `AUTH_PUBLIC_URL`, `AUTH_ALSO_URLS` (the other issuers it answers as, during the overlap), `AUTH_MAIL_FROM`, the `AUTH_SMTP_*` settings and secret, and the Turnstile keys.
+On the `commons` box: `Dockerfile` / `docker-compose.yml`, `python:3.13-slim`, on `127.0.0.1:8002`, as uid 1000, with `/srv/dianoia-auth` mounted at `/data`. `ts deploy` (`bin/ts.env`, `bin/hooks/`) runs the tests, syncs to `~/twohands-auth`, rebuilds, and checks `/healthz` on the box and at `auth.twohands.co`. The box's `~/twohands-auth/.env` holds `AUTH_PUBLIC_URL`, `AUTH_ALSO_URLS` (the other issuers it answers as, during the overlap), `AUTH_MAIL_FROM`, the `AUTH_SMTP_*` settings and secret, and the Turnstile keys.

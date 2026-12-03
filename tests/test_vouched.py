@@ -3,8 +3,8 @@
 import httpx
 
 from conftest import add_client
-from dianoia_auth import accounts, names, sessions, tokens
-from dianoia_auth.provider import VOUCHED
+from twohands_auth import accounts, names, sessions, tokens
+from twohands_auth.provider import VOUCHED
 
 
 def _floor(*extra):

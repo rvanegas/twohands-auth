@@ -5,8 +5,8 @@ from urllib.parse import parse_qs, urlparse
 
 import httpx
 
-from dianoia_auth import accounts
-from dianoia_auth.store import connect
+from twohands_auth import accounts
+from twohands_auth.store import connect
 from conftest import SENT, add_client, pkce
 from softauthn import Authenticator
 

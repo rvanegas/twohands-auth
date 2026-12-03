@@ -7,7 +7,7 @@ unopened (The Floor seals its people's refresh tokens with a key derived from
 its secret); this changes the scopes alone, and whether it may vouch (add_client.py `--vouches`). Grants already made keep the
 scopes they were made with until their person signs in again.
 
-    docker compose run --rm -T dianoia-auth python scripts/client_scopes.py thefloor \\
+    docker compose run --rm -T twohands-auth python scripts/client_scopes.py thefloor \\
         --scope "identity noesis:read noesis:import" --credentials noesis:keep --vouches
 """
 
@@ -15,8 +15,8 @@ from __future__ import annotations
 
 import argparse
 
-from dianoia_auth.provider import APPLICATION_SCOPES, PERSON_SCOPES, VOUCHED, provider
-from dianoia_auth.store import connect
+from twohands_auth.provider import APPLICATION_SCOPES, PERSON_SCOPES, VOUCHED, provider
+from twohands_auth.store import connect
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -37,8 +37,8 @@ from pathlib import Path
 
 from mcp.shared.auth import OAuthClientInformationFull
 
-from dianoia_auth.provider import IDENTITY, NOESIS_API, NOESIS_IMPORT, NOESIS_READ, PERSON_SCOPES, provider
-from dianoia_auth.store import transaction
+from twohands_auth.provider import IDENTITY, NOESIS_API, NOESIS_IMPORT, NOESIS_READ, PERSON_SCOPES, provider
+from twohands_auth.store import transaction
 
 WEB_CLIENT_ID = "noesis-web"
 

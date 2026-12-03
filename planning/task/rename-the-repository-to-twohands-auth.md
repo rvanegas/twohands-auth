@@ -1,30 +1,24 @@
 # Rename the repository to twohands-auth
 
-Filed 2026-12-03. The repository, package (`dianoia_auth`) and command are
-called *dianoia-auth* because *dianoia* named the whole suite (`CLAUDE.md`).
-It no longer does: rvanegas-site's move to twohands.co found the name taken
-and named the suite **Two Hands**, so *dianoia* is the reasoning service
-alone, and *dianoia-auth* now reads as dianoia's own sign-in. The operator
-chose **`twohands-auth`** on 2026-12-03: `auth` is right for the subdomain
-but too generic for a source repository. rvanegas-site's own rename to
-`twohands` (2026-11-24) is the precedent.
+Filed 2026-12-03. *dianoia* stopped naming the suite when rvanegas-site's move
+to twohands.co named it **Two Hands**, so *dianoia-auth* read as the reasoning
+service's own sign-in. The operator chose **`twohands-auth`** on 2026-12-03
+(`auth` alone is right for the subdomain but too generic for a source
+repository). The package, command, compose service, deploy paths and passkey
+user handle were renamed in this repository that day (`CLAUDE.md` names what
+deliberately keeps the old name). What is left is outside it, each its own
+verb, asked for separately:
 
-**When:** best with the end of the overlap, no sooner than 2027-01-23
-(twohands's `end-the-overlap-of-rvanegas-co-and-twohands-co.md`), since that
-redeploys this server anyway and the compatibility code comes out then;
-nothing outside depends on the repository's name, so sooner is possible if
-the operator says so.
-
-**Renamed:** the GitHub repository (`rvanegas/dianoia-auth`), `~/src/dianoia-auth`
-(and its `~/.claude/projects` directory), the package `dianoia_auth` →
-`twohands_auth` and the command, `pyproject.toml`, `bin/ts.env`, the box's
-`~/dianoia-auth` and the compose project (so the container's name), the local
-`~/.config/dianoia-auth/`, and the mentions in twohands's `PROJECTS.md`,
-`SITE.md` and `CLAUDE.md`, and in the siblings' comments.
-
-**Kept, deliberately:** the `sub` and `client_id` `dianoia-auth` of the
-departure tokens (`departures.py`), which noesis and The Floor check, a
-contract not worth changing for a name; the IAM user `dianoia-auth-ses`, the
-SES configuration set `dianoia-auth`, and `/srv/dianoia-auth` on the box,
-identifiers nobody reads as the project's name. Say so in `CLAUDE.md` when
-renaming, so they are not mistaken for leftovers.
+- **Deploy.** `bin/hooks/deploy-remote` moves the box once: it stops the
+  container of `~/dianoia-auth`, takes its `.env` and deploy log into
+  `~/twohands-auth`, and removes the old directory. Then drop that
+  COMPATIBILITY block.
+- **GitHub:** rename `rvanegas/dianoia-auth` to `rvanegas/twohands-auth` (the
+  old URL redirects) and set the remote.
+- **The Mac:** `~/src/dianoia-auth` → `~/src/twohands-auth`, with its
+  `~/.claude/projects` directory and `~/.config/dianoia-auth/` →
+  `~/.config/twohands-auth/` (`ts env-pull` looks there by the directory's
+  name).
+- **twohands** (rvanegas-site): `PROJECTS.md` (the row, the section, the
+  container `twohands-auth-twohands-auth-1`), `SITE.md`, `CLAUDE.md`, the
+  `Caddyfile`'s comment; and the siblings' comments naming `dianoia-auth`.

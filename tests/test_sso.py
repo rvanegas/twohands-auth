@@ -6,8 +6,8 @@ from urllib.parse import parse_qs, urlparse
 
 import httpx
 
-from dianoia_auth import accounts, sessions
-from dianoia_auth.store import connect
+from twohands_auth import accounts, sessions
+from twohands_auth.store import connect
 from conftest import SENT, add_client, past_offer, pkce
 
 ROXANA = "https://roxana.example/signin"
@@ -52,7 +52,7 @@ def _by_code(browser, login_url, email="ann@example.com"):
 def test_one_sign_in_reaches_every_client(live, monkeypatch):
     _clients()
     mailed = []
-    monkeypatch.setattr("dianoia_auth.mail.send_code",
+    monkeypatch.setattr("twohands_auth.mail.send_code",
                         lambda to, code, client_name: (mailed.append(to), SENT.__setitem__(to, code)))
     with httpx.Client(base_url=live) as browser:
         # Roxana first, by code: the browser is signed in here from now on.

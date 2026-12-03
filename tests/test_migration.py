@@ -6,7 +6,7 @@ import sqlite3
 
 import httpx
 
-from dianoia_auth import accounts
+from twohands_auth import accounts
 from conftest import script
 
 

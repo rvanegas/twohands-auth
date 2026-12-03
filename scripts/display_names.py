@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Carries The Floor's display names here, once: `username<TAB>display name` lines on stdin.
 
-    docker compose run --rm -T dianoia-auth python scripts/display_names.py < floor-display-names.tsv
-    docker compose run --rm -T dianoia-auth python scripts/display_names.py --apply < floor-display-names.tsv
+    docker compose run --rm -T twohands-auth python scripts/display_names.py < floor-display-names.tsv
+    docker compose run --rm -T twohands-auth python scripts/display_names.py --apply < floor-display-names.tsv
 
 The Floor's `ts export-display-names` writes the input. Since 2026-11-09 a
 person's display name is kept here (accounts.py) and The Floor sets it here
@@ -17,7 +17,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from dianoia_auth import accounts
+from twohands_auth import accounts
 
 
 def main(argv: list[str] | None = None, lines=None) -> int:
@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None, lines=None) -> int:
 
 
 def _named(user: str) -> bool:
-    from dianoia_auth.store import connect
+    from twohands_auth.store import connect
     with connect() as db:
         return any(db.execute(f"SELECT 1 FROM {table} WHERE user = ?", (user,)).fetchone()
                    for table in ("accounts", "reservations"))
